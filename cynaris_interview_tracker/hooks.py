@@ -4,6 +4,23 @@ app_publisher = "Cynaris Solutions"
 app_description = "A Frappe application for tracking candidate interview stages, managing recruitment progress, and monitoring applicant status through a centralized dashboard and REST API."
 app_email = "monikashekar666@gmail.com"
 app_license = "mit"
+fixtures = [
+    {
+        "dt": "Custom Field",
+        "filters": [
+            ["name", "=", "Job Applicant-custom_pipeline_stage"]
+        ]
+    }
+]
+doctype_list_js = {
+    "Job Applicant": "public/js/job_applicant_list.js"
+}
+
+app_include_css = [
+    "/assets/cynaris_interview_tracker/css/pipeline.css"
+]
+
+
 
 # Apps
 # ------------------
@@ -279,3 +296,12 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+
+fixtures = [
+    {
+        "dt": "Custom Field",
+        "filters": [
+            ["name", "=", "Job Applicant-custom_pipeline_stage"]
+        ]
+    }
+]
