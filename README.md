@@ -81,3 +81,5 @@ The update API checks:
 - Pipeline stage is valid.
 - Applicant exists.
 - Current user has permission to update the applicant.
+# cynaris-interview-tracker
+A Frappe-based Interview Tracking System for managing candidate recruitment stages, updating applicant pipeline status, and monitoring recruitment progress through REST APIs and a dashboard.
