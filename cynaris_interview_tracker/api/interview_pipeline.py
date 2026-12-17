@@ -40,9 +40,17 @@ def update_pipeline_stage(applicant_id, stage):
     }
 
 
+
 @frappe.whitelist()
 def get_pipeline_dashboard():
     """Count applicants created today, grouped by pipeline stage."""
+
+    # Require Job Applicant read permission
+    if not frappe.has_permission("Job Applicant", "read"):
+        frappe.throw(
+            _("You do not have permission to view the interview pipeline."),
+            frappe.PermissionError
+        )
 
     today = frappe.utils.today()
 
@@ -52,11 +60,12 @@ def get_pipeline_dashboard():
             COALESCE(pipeline_stage, 'Screening') AS pipeline_stage,
             COUNT(name) AS applicant_count
         FROM `tabJob Applicant`
-        WHERE DATE(creation) = %s
+        WHERE creation >= %s
+          AND creation < DATE_ADD(%s, INTERVAL 1 DAY)
         GROUP BY pipeline_stage
         ORDER BY pipeline_stage
         """,
-        (today,),
+        (today, today),
         as_dict=True,
     )
 
