@@ -38,3 +38,46 @@ This app can use GitHub Actions for CI. The following workflows are configured:
 ### License
 
 mit
+### Interview Pipeline Tracking
+
+This feature provides a centralized recruitment pipeline for tracking Job Applicants through six stages:
+
+- Screening
+- Technical Round 1
+- Technical Round 2
+- HR Round
+- Offered
+- Rejected
+
+#### Features
+
+- Custom Pipeline Stage field in the Job Applicant DocType.
+- Colored pipeline status indicators in the Job Applicant list view.
+- API to update an applicant's pipeline stage with validation.
+- Dashboard API to count applicants by pipeline stage for the current date.
+
+#### API Endpoints
+
+**1. Update Pipeline Stage**
+
+`POST /api/method/cynaris_interview_tracker.api.interview_pipeline.update_pipeline_stage`
+
+Parameters:
+- `applicant_id`: Job Applicant document ID.
+- `stage`: New pipeline stage.
+
+**2. Get Pipeline Dashboard**
+
+`GET /api/method/cynaris_interview_tracker.api.interview_pipeline.get_pipeline_dashboard`
+
+Returns the current date, total applicants created today, and applicant counts grouped by pipeline stage.
+
+Both endpoints require an authenticated Frappe session.
+
+#### Validation
+
+The update API checks:
+- Applicant ID is provided.
+- Pipeline stage is valid.
+- Applicant exists.
+- Current user has permission to update the applicant.
