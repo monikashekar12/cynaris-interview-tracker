@@ -8,10 +8,17 @@ fixtures = [
     {
         "dt": "Custom Field",
         "filters": [
-            ["name", "=", "Job Applicant-custom_pipeline_stage"]
+            ["name", "in", [
+                "Job Applicant-custom_pipeline_stage",
+                "Job Applicant-ai_resume_summary"
+            ]]
         ]
     }
 ]
+doctype_js = {
+    "Job Applicant": "public/js/job_applicant.js"
+}
+
 doctype_list_js = {
     "Job Applicant": "public/js/job_applicant_list.js"
 }
@@ -295,13 +302,3 @@ app_include_css = [
 # ------------
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
-
-
-fixtures = [
-    {
-        "dt": "Custom Field",
-        "filters": [
-            ["name", "=", "Job Applicant-custom_pipeline_stage"]
-        ]
-    }
-]
