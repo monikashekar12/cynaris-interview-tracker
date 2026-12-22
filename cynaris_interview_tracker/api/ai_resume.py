@@ -95,7 +95,7 @@ Applicant information:
                 return {"success": True, "provider": "Groq", "summary": summary}
 
         except (requests.RequestException, KeyError, IndexError, ValueError):
-            pass
+            frappe.log_error(title="Groq Resume Summary Failed", message=frappe.get_traceback())
 
     # Fallback: use OpenRouter with the same prompt.
     if openrouter_key:
@@ -123,7 +123,7 @@ Applicant information:
                 return {"success": True, "provider": "OpenRouter", "summary": summary}
 
         except (requests.RequestException, KeyError, IndexError, ValueError):
-            pass
+            frappe.log_error(title="OpenRouter Resume Summary Failed", message=frappe.get_traceback())
 
     frappe.throw(
         _("AI summary generation failed. Please check the AI provider configuration "
