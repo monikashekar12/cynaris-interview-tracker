@@ -12,12 +12,22 @@ class TestAIResume(unittest.TestCase):
 
     @patch("cynaris_interview_tracker.api.ai_resume.frappe")
     def test_missing_profile_information(self, mock_frappe):
+        mock_frappe.throw.side_effect = Exception(
+            "No applicant profile information"
+        )
+
         applicant = mock_frappe.get_doc.return_value
 
         for field in [
-            "applicant_name", "job_title", "designation", "country",
-            "status", "pipeline_stage", "applicant_rating",
-            "cover_letter", "notes"
+            "applicant_name",
+            "job_title",
+            "designation",
+            "country",
+            "status",
+            "pipeline_stage",
+            "applicant_rating",
+            "cover_letter",
+            "notes",
         ]:
             setattr(applicant, field, None)
 
@@ -27,4 +37,3 @@ class TestAIResume(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-
