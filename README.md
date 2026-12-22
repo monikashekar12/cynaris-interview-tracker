@@ -83,3 +83,11 @@ The update API checks:
 - Current user has permission to update the applicant.
 # cynaris-interview-tracker
 A Frappe-based Interview Tracking System for managing candidate recruitment stages, updating applicant pipeline status, and monitoring recruitment progress through REST APIs and a dashboard.
+
+## Debugging and Error Logging
+
+The AI resume API uses Groq as its primary provider and OpenRouter as a fallback. Provider failures are recorded in Frappe Error Logs using frappe.log_error() for easier debugging.
+
+### Testing
+
+Test cases are located in cynaris_interview_tracker/tests/test_ai_resume.py. They cover missing applicant IDs and missing applicant profile information.
